@@ -49,11 +49,14 @@ int test_dbus_main(int argc, char **argv);
 int test_libwx_main(int argc, char ** argv);
 int test_uv_main(int argc, char ** argv);
 int test_openssl_main(int argc, char ** argv);
-int test_libdb_main(int argc, char ** argv);
 
 /////////////////////////////////////////////////////////////////////////////////////////////
 
+int test_libdb_main(int argc, char ** argv);
+
 #ifdef __cplusplus
 }
+
+int test_cpp_main(int argc, char ** argv);
 #endif	//__cplusplus
 #endif /* CPP_TEST_H_ */

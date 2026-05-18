@@ -3,12 +3,13 @@
 // * @author hongjun.liao <docici@126.com>
 // * */
 //
+#include "config.h"
+#include "cpp_test.h"
 //#include <dlfcn.h>
 //#include <string.h>	       /* strncmp */
 //#include <algorithm>
 //#include <string>
 //#include <map>
-//#include "cpp_test.h"
 //
 ////!
 //typedef int(*test_main_fn)(int argc, char * argv[]);
@@ -301,10 +302,14 @@
 //	}
 //	return fn(argc, argv);
 //}
+#ifdef  CPP_TEST_WITH_BOOST
 #include <boost/test/unit_test.hpp>
 BOOST_AUTO_TEST_SUITE(cpp_test)
+#ifdef CPP_TEST_WITH_CPP
 BOOST_AUTO_TEST_CASE(cpp)
 {
-    BOOST_REQUIRE(1 == 2);
+    BOOST_REQUIRE(test_cpp_main(0, 0) == 0);
 }
+#endif
 BOOST_AUTO_TEST_SUITE_END()
+#endif

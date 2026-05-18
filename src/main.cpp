@@ -3,14 +3,24 @@
  *
  * */
 #include "config.h"
+#include "cpp_test.h"
 #include <assert.h> /* assert */
 #include <stdio.h>
-#include "cpp_test.h"
 #include "hp/hp_str.h"
 #include "hp/libhp.h"
+
+#ifdef CPP_TEST_WITH_BOOST
+#define BOOST_TEST_ALTERNATIVE_INIT_API
+#include <boost/test/unit_test.hpp>
+#endif
+
 int do_main(int argc, char ** argv)
 {
 	int rc;
+#ifdef CPP_TEST_WITH_CPP
+	rc = test_cpp_main(argc, argv);assert(rc == 0);
+#endif
+
 	// rc = test_hp_curl_main(argc, argv);assert(rc == 0);
 #ifdef CPP_TEST_WITH_UV
 	rc = test_uv_main(argc, argv);assert(rc == 0);
@@ -42,7 +52,16 @@ int do_main(int argc, char ** argv)
 	return 0;
 }
 
+static bool init_function() {
+	return true;
+}
+
 int main(int argc, char ** argv)
 {
+#ifdef CPP_TEST_WITH_BOOST
+	boost::unit_test::unit_test_main(init_function, argc, argv);
+#else
 	return do_main(argc, argv);
+#endif
 }
+

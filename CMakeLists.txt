@@ -10,18 +10,16 @@
 cmake_minimum_required(VERSION 2.8.12)
 
 include(deps/libhp/cmakes/libhp.cmake) # hp_cmake_find_deps
-# for libhp
-set(LIBHP_WITH_CURL 1 CACHE INTERNAL "LIBHP_WITH_CURL")
 
 # cpp-test
 project(cpp-test)
 
 # sources and deps
-set(g_withs 1 1)
-set(g_hdrs .nullfilesub.h .nullfilesrc.h)
-set(g_incs "deps/libhp/include/" "${PROJECT_SOURCE_DIR}/src/  ${PROJECT_BINARY_DIR}/ deps/libhp/deps/")
-set(g_deps libhp .src)
-set(g_libs libhp "
+set(g_withs BOOST 1 1)
+set(g_hdrs boost/config.hpp nullfilesub.h .nullfilesrc.h )
+set(g_incs deps "deps/libhp/include/" "${PROJECT_SOURCE_DIR}/src/  ${PROJECT_BINARY_DIR}/ deps/libhp/deps/")
+set(g_deps boost libhp .src)
+set(g_libs boost_unit_test_framework libhp "
 		src/algs/algorithms4th/bs23tree.cpp
 		src/algs/algorithms4th/1.5.c
 		src/algs/9787302356288/9787302356288.c
@@ -93,7 +91,7 @@ set(g_libs libhp "
 		src/liblog4cplus/test_liblog4cplus.cpp
 		src/libspice-client-gtk/test_libspice-client-gtk.cpp
 		src/llvm/hello_llvm.c
-		src/main.c
+		src/main.cpp
 		src/mem_pool/mem_pool.c
 		src/mem/test_mem.cpp
 		src/mmpool/mmpool.c
