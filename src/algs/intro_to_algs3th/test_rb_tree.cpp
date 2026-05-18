@@ -24,7 +24,7 @@
 #include <vector>	  /* std::vector */
 #include <algorithm>  /* std::max_element */
 
-#include "node_pool.h"	/* node_pool */
+#include "algs/node_pool.h"	/* node_pool */
 
 struct rbtree_node {
 	rbtree_node * left;     /* left child */

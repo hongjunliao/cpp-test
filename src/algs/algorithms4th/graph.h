@@ -8,8 +8,8 @@
 #ifndef DOCICI_GRAPH_H_
 #define DOCICI_GRAPH_H_
 
-#include "rb_tree.h"	 /* rb_tree */
-#include "node_pool.h"	 /* node_pool */
+#include "algs/intro_to_algs3th/rb_tree.h"	 /* rb_tree */
+#include "algs/node_pool.h"	 /* node_pool */
 #include <stdio.h>
 
 struct graph_node;

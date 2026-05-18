@@ -3,7 +3,7 @@
  * @author hongjun.liao <docici@126.com>
  */
 #include "graph.h"       /* graph */
-#include "string_util.h" /* strnrchr */
+#include "hp/hp_str.h" /* strnrchr */
 #include <stdlib.h>
 #include <string.h>		 /* memmove */
 #include <utility>	     /* std::pair */

@@ -13,7 +13,7 @@
 #ifndef CPP_TEST_CONFIG_H
 #define CPP_TEST_CONFIG_H
 
-#include "deps/libhp/config.h"
+#include "hp_config.h"
 /* define to enable GNU extension */
 #ifndef _GNU_SOURCE
 #define _GNU_SOURCE
@@ -24,5 +24,7 @@
 #endif
 
 #cmakedefine CPP_TEST_WITH_OPENSSL
+#cmakedefine CPP_TEST_WITH_CPP
+#cmakedefine CPP_TEST_WITH_BOOST
 
 #endif

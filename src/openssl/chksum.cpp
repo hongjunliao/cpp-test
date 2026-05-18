@@ -3,7 +3,7 @@
  * @author hongjun.liao <docici@126.com>
  * */
 #include "config.h"
-#include "hp/string_util.h"
+#include "hp/hp_str.h"
 #include <stdio.h>
 
 #ifdef CPP_TEST_WITH_OPENSSL

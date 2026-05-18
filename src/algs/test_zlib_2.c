@@ -4,6 +4,8 @@
  *
  * from github: https://github.com/SeiyaKobayashi/zlib_sample/blob/master/zlib_sample.c
  * */
+#ifdef CPP_TEST_WITH_ZLIB
+
 /*
  * Author: Seiya Kobayashi
  * Date: Feb.26, 2018 (Updated on Mar.19, 2018)
@@ -95,3 +97,5 @@ int test_zlib2_main(int argc, char* argv[])
 
     return 0;
 }
+
+#endif

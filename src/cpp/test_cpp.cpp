@@ -1,4 +1,13 @@
+#include  "config.h"
 #ifdef CPP_TEST_WITH_CPP
+#include <cstdio>
+#include <cstring>
+#include <sched.h>
+#include <stdio.h>
+#include <unistd.h>
+#include <bits/locale_facets.h>
+#include <sys/stat.h>
+#include <sys/types.h>
 
 /*
  * test_cpp.cpp
@@ -6,7 +15,7 @@
  *  Created on: Jan 5, 2016
  *      Author: root
  */
-#if (defined __GCC__ || defined  __CYGWIN_GCC__)
+#ifndef MSVC
 //#include </usr/include/google/protobuf/message.h>
 #include <stdio.h>
 #include <unistd.h>
@@ -25,7 +34,6 @@
 
 //#include <sys/sem.h>
 #include <semaphore.h>
-#include "bd_test.h"
 
 struct student{
 	int age;
@@ -120,66 +128,6 @@ static int test_strncpy()
 	printf("dst3 = \"%s\", r3 = %d\n", dst3,r3); // 'g', 'o', 'o', 'd', '\0' to dst3
 #endif
 
-	return 0;
-}
-int test_cpp_main(int argc, char ** argv)
-{
-	if(argc > 1){
-		if(strcmp(argv[1], "strncpy") == 0)
-			test_strncpy();
-	}
-	test_scanf();
-	test_gcc_c_extension_1(); return 0;
-//	printf("INT_MAX = %d, ULONG_LONG_MAX = %u!\n", INT_MAX, ULONG_LONG_MAX);
-//	test_empty_array();
-	if(argc < 2 || argc > 1 && 0 == strcmp(argv[1], "help")){
-		printf("%s %s %s\n", argv[0], "cpp",  ARGS);
-		return 0;
-	}
-	/*测试gobject*/
-//	printf("student s: age = %d, name = %s\n", s.age, s.name);
-
-	char const * cmd = argc > 1? argv[1] : "ls";
-
-	//	printf("test function system cmd = %s\n", cmd);
-//	system(cmd);
-//	printf("----------Done\n");
-
-//	printf("test function exec* cmd = %s\n", cmd);
-//	execl(cmd, "", 0);
-//	printf("----------Done\n");
-
-	/*管道基本测试*/
-//	test_pipe_1(argc, argv);
-//	test_pipe_2(argc, argv);
-//	test_pipe_3(argc, argv);
-//	test_pipe_4(argc, argv);
-//	test_pipe_5(argc, argv);
-
-	/*测试管道, C/S结构*/
-/*
-	if(0 == strcmp(argv[1], "server"))
-		test_pipe_server(argc, argv);
-	if(0 == strcmp(argv[1], "client"))
-			test_pipe_client(argc, argv);
-*/
-	/*测试管道, C/S结构*/
-/*
-	if(0 == strcmp(argv[1], "server2"))
-		test_pipe_server_2(argc, argv);
-	if(0 == strcmp(argv[1], "client2"))
-		test_pipe_client_2(argc, argv);
-*/
-
-	/*测试共享内存, C/S结构*/
-	if(0 == strcmp(argv[1], "shm-server"))
-		test_shm_server(argc, argv);
-	if(0 == strcmp(argv[1], "shm-client"))
-			test_shm_client(argc, argv);
-
-	/*测试dup, dup2函数*/
-	if(0 == strcmp(argv[1], "dup"))
-		test_dup_dup2(argc, argv);
 	return 0;
 }
 
@@ -548,22 +496,67 @@ int test_dup_dup2(int argc, char ** argv)
 	return 0;       //打印到标准输出上的内容就全部打印到了文件mytest2中
 }
 
-/**
- * 空数组
- */
-struct s_fly{
-	int dir[];
-};
-class s_move{
-	int dir[];
-};
-static int test_empty_array()
+int test_cpp_main(int argc, char ** argv)
 {
-	int a[0];
-	printf("sizeof s_fly = %d, sizeof a[0] = %d, 0X%0X\n",
-			sizeof(s_fly), sizeof(a), a);
+	if(argc > 1){
+		if(strcmp(argv[1], "strncpy") == 0)
+			test_strncpy();
+	}
+	test_scanf();
+	test_gcc_c_extension_1(); return 0;
+	//	printf("INT_MAX = %d, ULONG_LONG_MAX = %u!\n", INT_MAX, ULONG_LONG_MAX);
+	//	test_empty_array();
+	if(argc < 2 || argc > 1 && 0 == strcmp(argv[1], "help")){
+		printf("%s %s %s\n", argv[0], "cpp",  ARGS);
+		return 0;
+	}
+	/*测试gobject*/
+	//	printf("student s: age = %d, name = %s\n", s.age, s.name);
+
+	char const * cmd = argc > 1? argv[1] : "ls";
+
+	//	printf("test function system cmd = %s\n", cmd);
+	//	system(cmd);
+	//	printf("----------Done\n");
+
+	//	printf("test function exec* cmd = %s\n", cmd);
+	//	execl(cmd, "", 0);
+	//	printf("----------Done\n");
+
+	/*管道基本测试*/
+	//	test_pipe_1(argc, argv);
+	//	test_pipe_2(argc, argv);
+	//	test_pipe_3(argc, argv);
+	//	test_pipe_4(argc, argv);
+	//	test_pipe_5(argc, argv);
+
+	/*测试管道, C/S结构*/
+	/*
+		if(0 == strcmp(argv[1], "server"))
+			test_pipe_server(argc, argv);
+		if(0 == strcmp(argv[1], "client"))
+				test_pipe_client(argc, argv);
+	*/
+	/*测试管道, C/S结构*/
+	/*
+		if(0 == strcmp(argv[1], "server2"))
+			test_pipe_server_2(argc, argv);
+		if(0 == strcmp(argv[1], "client2"))
+			test_pipe_client_2(argc, argv);
+	*/
+
+	/*测试共享内存, C/S结构*/
+	if(0 == strcmp(argv[1], "shm-server"))
+		test_shm_server(argc, argv);
+	if(0 == strcmp(argv[1], "shm-client"))
+		test_shm_client(argc, argv);
+
+	/*测试dup, dup2函数*/
+	if(0 == strcmp(argv[1], "dup"))
+		test_dup_dup2(argc, argv);
 	return 0;
 }
+
 #endif /* (defined __GCC__ || defined  __CYGWIN_GCC__) */
 
 #endif

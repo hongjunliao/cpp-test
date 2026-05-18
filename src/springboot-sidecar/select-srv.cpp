@@ -3,7 +3,7 @@
  * @author hongjun.liao <docici@126.com>, @date 2018/1/4
  */
 #include "cpp_test.h"
-#include "hp/str_dump.h"
+#include "hp/hp_str.h"
 #include <stdio.h>
 #include <string.h> 	/* strlen */
 #include <stdlib.h> 	/* atoi */

@@ -7,8 +7,8 @@
 ///////////////////////////////////////////////////////////////////////////////////////////
 
 #include "graph.h"	     /* graph */
-#include "string_util.h" /* strnrchr */
-#include "node_pool.h"	 /* node_new */
+#include "hp/hp_str.h" /* strnrchr */
+#include "algs/node_pool.h"	 /* node_new */
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>        /* log2 */

@@ -2,6 +2,7 @@
  * This file is Part of cpp-test
  * @author: hongjun.liao<docici@126.com>
  */
+#include "config.h"
 #include "cpp_test.h"
 #include "hp/hp_log.h"
 #ifdef CPP_TEST_WITH_BOOST

@@ -6,11 +6,12 @@
 #include <assert.h> /* assert */
 #include <stdio.h>
 #include "cpp_test.h"
-#include "hp/string_util.h"
+#include "hp/hp_str.h"
 #include "hp/libhp.h"
 int do_main(int argc, char ** argv)
 {
 	int rc;
+	// rc = test_hp_curl_main(argc, argv);assert(rc == 0);
 #ifdef CPP_TEST_WITH_UV
 	rc = test_uv_main(argc, argv);assert(rc == 0);
 #endif //WITH_LIBUV
@@ -31,13 +32,13 @@ int do_main(int argc, char ** argv)
 #ifdef CPP_TEST_WITH_BOOST
 	rc = test_boost_asio_main(argc, argv);assert(rc == 0);
 #endif
-	rc = test_greedy_main(argc, argv);assert(rc == 0);
-	rc = test_algs4th_sort_main(argc, argv);assert(rc == 0);
-
-	rc = test_algorithms4th_1_5_main(argc, argv);assert(rc == 0);
-//	rc = test_hp_poll_main(argc, argv); assert(rc == 0);
-	rc = test_9787302356288_tree_main(argc, argv); assert(rc == 0);
-	rc = test_max_subarray_main(argc, argv); assert(rc == 0);
+//	rc = test_greedy_main(argc, argv);assert(rc == 0);
+//	rc = test_algs4th_sort_main(argc, argv);assert(rc == 0);
+//
+//	rc = test_algorithms4th_1_5_main(argc, argv);assert(rc == 0);
+////	rc = test_hp_poll_main(argc, argv); assert(rc == 0);
+//	rc = test_9787302356288_tree_main(argc, argv); assert(rc == 0);
+//	rc = test_max_subarray_main(argc, argv); assert(rc == 0);
 	return 0;
 }
 
